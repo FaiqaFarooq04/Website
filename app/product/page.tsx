@@ -47,18 +47,18 @@ export default function Products() {
   return (
 <main>
 
-    <section className="pt-24 pb-16 bg-green-100">
+    <section className="pt-24 md:pt-28 pb-16 md:pb-24 bg-green-100">
 
   <div className="max-w-7xl mx-auto px-6">
 
-  <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
+  <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-12 items-center">
 
-    <div>
+    <div className="text-center lg:text-left">
     <p className="uppercase tracking-[0.3em] text-[#01796F] font-semibold mb-4">
       Mumtaz Food Industries
     </p>
 
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight opacity-0 animate-fadeUp">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight opacity-0 animate-fadeUp">
             <span className="block text-black">
               Discover Our
             </span>
@@ -75,14 +75,14 @@ export default function Products() {
             </span>
           </h1>
 
-    <p className="mt-6 text-lg text-black/80 leading-relaxed max-w-lg">
+    <p className="mt-6 text-lg text-black/80 leading-relaxed max-w-lg mx-auto lg:mx-0">
       Explore our complete range of premium food products manufactured
       with quality ingredients and industry-leading standards.
     </p>
 
   </div>
  
-  <div className="max-w-md mx-auto lg:max-w-lg">
+  <div className="w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto">
         <div className="flex flex-col items-center">
 
             <Swiper onSlideChange={(swiper) =>
@@ -101,16 +101,16 @@ export default function Products() {
               {products.map((product, index) => (
                 <SwiperSlide key={index}>
                   <div onClick={() => setSelectedProduct(product)}
-                  className="cursor-pointer h-[420px] md:h-[480px] flex flex-col items-center justify-center p-4">
+                  className="cursor-pointer h-[360px] sm:h-[430px] md:h-[550px] flex flex-col items-center justify-center p-4">
                     <img
                       src={product.image}
                       alt={product.title}
-                      className="w-full h-[250px] md:h-[320px] object-contain drop-shadow-2xl transition-all duration-500 hover:scale-105"
+                      className="w-full h-[220px] sm:h-[280px] md:h-[400px] object-contain drop-shadow-2xl transition-all duration-500 hover:scale-105"
                     />
-                    <h3 className="mt-2 text-3xl font-bold text-[#01796F]">
+                    <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-[#01796F]">
                       {product.title}
                     </h3>
-                    <p className="text-gray-700 mt-1 max-w-sm mx-auto">
+                    <p className="text-gray-700 mt-2 text-center px-4 max-w-sm mx-auto">
     {product.description}
   </p>
 
@@ -120,7 +120,7 @@ export default function Products() {
             </Swiper>
 
 {/* counter */}
-              <div className="text-sm text-gray-500 font-medium mt-4">
+              <div className="text-center text-sm text-gray-500 font-medium mt-4">
   {(products.indexOf(selectedProduct) + 1)
     .toString()
     .padStart(2, "0")}
